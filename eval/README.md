@@ -444,8 +444,8 @@ fetches only the model column to set beside it.
 **Findings.** The season tables `EVALUATION.md` reprints. A subset of
 days is not a season.
 
-The tests that say whether the Texas overlay worked are the table in
-`docs/INNOVATION.md` under "How we will know it worked": share of
+The tests that say whether the Texas overlay worked:
+the share of
 flares on the upwind raining edge, distance to that edge versus the
 core, echo top past freezing, liquid-inside as a reading, rain present
 on the storm they flew.

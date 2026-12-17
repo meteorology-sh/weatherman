@@ -8,10 +8,8 @@ import { useAppSelector } from "~/lib/store/hooks";
 import { Status } from "./Status";
 import { LayerTable } from "./overlap/LayerTable";
 
-const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
-
-const share = (n: number, d: number) =>
-  d === 0 ? "—" : `${((100 * n) / d).toFixed(1)}%`;
+// Format
+import { percent as pct, share } from "~/lib/percent";
 
 /**
  * The two questions and where each one landed, summed over the season.

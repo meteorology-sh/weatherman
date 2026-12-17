@@ -4,8 +4,8 @@ import { RESULT_ORDER } from "~/lib/layers";
 // Types
 import type { LayerProximity } from "~/lib/types";
 
-const pct = (n: number, d: number) =>
-  d === 0 ? "—" : `${((100 * n) / d).toFixed(1)}%`;
+// Format
+import { share as pct } from "~/lib/percent";
 
 type PropsT = {
   layers: Record<string, LayerProximity>;

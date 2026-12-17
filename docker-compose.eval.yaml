@@ -4,8 +4,6 @@ services:
       context: ./eval
       dockerfile: Dockerfiles/Dockerfile.local
     command: ["node", "--watch", "server.mjs"]
-    environment:
-      WEATHERMAN_SERVER: http://weatherman-server-service:3000
     volumes:
       - ./eval:/usr/src/eval
     ports:
@@ -17,7 +15,6 @@ services:
     command: ["yarn", "run", "dev"]
     environment:
       EVAL_ORIGIN: http://weatherman-eval-service:3100
-      SERVER_ORIGIN: http://weatherman-server-service:3000
     volumes:
       - ./eval/app:/usr/src/eval/app
       - /usr/src/eval/app/node_modules

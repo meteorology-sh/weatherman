@@ -4,6 +4,9 @@ import { useState } from "react";
 // Types
 import type { Ascent } from "~/lib/types";
 
+// Format
+import { percent } from "~/lib/percent";
+
 /**
  * Every ascent of the season, drawn as the column it measured.
  *
@@ -127,8 +130,7 @@ export const BandColumns = ({ ascents }: PropsT) => {
           <>
             {hover.date} {hover.site} — balloon {hover.measured[0]}–
             {hover.measured[1]} m · ours {Math.round(hover.ours[0])}–
-            {Math.round(hover.ours[1])} m · overlap{" "}
-            {(hover.fraction * 100).toFixed(1)}%
+            {Math.round(hover.ours[1])} m · overlap {percent(hover.fraction)}
           </>
         ) : (
           <span className="opacity-70">
