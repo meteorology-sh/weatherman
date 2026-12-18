@@ -180,8 +180,7 @@ see; it is reported and never gates a cell. The rows come from
 first** — how high is the bottom of this cloud — and the layers above are
 answers about the cloud standing on it.
 
-**The product this map is** lives in `docs/INNOVATION.md`. Mosaic storms are
-not TITAN cells and are not labeled as such.
+Mosaic storms are not TITAN cells and are not labeled as such.
 
 ### `/map/replay` — the candidate map at an hour you pick
 

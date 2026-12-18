@@ -18,6 +18,7 @@ import { DayProvider } from "~/lib/context/DayProvider";
 import { App } from "./App";
 import { Regions } from "./components/Regions";
 import { Findings } from "./components/Findings";
+import { SeasonFindings } from "./components/SeasonFindings";
 import { Radiosonde } from "./components/radiosonde/Radiosonde";
 import { Overlap } from "./components/overlap/Overlap";
 
@@ -41,6 +42,9 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <Regions /> },
+      // The season across every program. Declared before `:region`, which
+      // would otherwise read "findings" as a program id.
+      { path: "findings", element: <SeasonFindings /> },
       {
         path: ":region",
         element: (

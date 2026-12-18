@@ -6,7 +6,8 @@ import { Status } from "../Status";
 import { BandColumns } from "./BandColumns";
 import { BandOverlap } from "./BandOverlap";
 
-const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+// Format
+import { percent as pct } from "~/lib/percent";
 
 /**
  * Finding 1 — the model against the balloons the crews brief on.

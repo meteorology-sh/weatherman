@@ -1,5 +1,5 @@
 // Router
-import { NavLink, useMatch, useParams } from "react-router";
+import { NavLink, useLocation, useMatch, useParams } from "react-router";
 
 // Hooks
 import { useAppDispatch, useAppSelector } from "~/lib/store/hooks";
@@ -24,6 +24,7 @@ export const Navigation = () => {
   const date = useAppSelector((state) => state.day.date);
   const dispatch = useAppDispatch();
   const open = all?.find((entry) => entry.id === region);
+  const onSeason = useLocation().pathname === "/findings";
 
   // A day that has not been painted has no frames to draw, so it cannot be
   // opened. The page says how many there are and how to build one.
@@ -35,15 +36,19 @@ export const Navigation = () => {
 
   // A program with no flight record has nothing behind the two finding links,
   // so it gets neither rather than two pages that explain themselves away.
-  const links = !region
-    ? []
-    : open && !open.evaluable
-      ? [{ to: `/${region}`, label: "FINDINGS", end: true }]
-      : [
-          { to: `/${region}`, label: "FINDINGS", end: true },
-          { to: `/${region}/radiosonde`, label: "RADIOSONDE" },
-          { to: `/${region}/flares`, label: "THE FLARES" },
-        ];
+  // `/findings` is the season across every program, not a program, so it
+  // carries the season link alone.
+  const links = onSeason
+    ? [{ to: "/findings", label: "FINDINGS", end: true }]
+    : !region
+      ? [{ to: "/findings", label: "FINDINGS", end: true }]
+      : open && !open.evaluable
+        ? [{ to: `/${region}`, label: "FINDINGS", end: true }]
+        : [
+            { to: `/${region}`, label: "FINDINGS", end: true },
+            { to: `/${region}/radiosonde`, label: "RADIOSONDE" },
+            { to: `/${region}/flares`, label: "THE FLARES" },
+          ];
 
   return (
     <div className="navbar bg-black border-b border-base-300 min-h-0 px-4 gap-3">
@@ -87,7 +92,7 @@ export const Navigation = () => {
             {link.label}
           </NavLink>
         ))}
-        {region && (
+        {region && !onSeason && (
           <NavLink to="/" className="btn btn-sm btn-ghost tracking-wider">
             SWITCH
           </NavLink>

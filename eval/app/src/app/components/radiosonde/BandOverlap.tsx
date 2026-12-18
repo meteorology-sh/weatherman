@@ -1,7 +1,9 @@
 // Types
 import type { Ascent, BandFinding } from "~/lib/types";
 
-const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+// Format
+import { percent as pct } from "~/lib/percent";
+
 const meters = (value: number) => `${Math.round(value)} m`;
 
 type PropsT = { band: BandFinding };
@@ -52,9 +54,7 @@ export const BandOverlap = ({ band }: PropsT) => {
               <td className="text-right font-mono font-semibold">
                 {pct(ascent.fraction)}
               </td>
-              <td className="text-right font-mono">
-                {meters(ascent.depth)}
-              </td>
+              <td className="text-right font-mono">{meters(ascent.depth)}</td>
             </tr>
           ))}
         </tbody>
